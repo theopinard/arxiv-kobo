@@ -1,0 +1,114 @@
+name: Send to Kobo
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: arXiv URL (leave blank to deploy the library without sending)
+        type: string
+        required: false
+
+concurrency:
+  group: arxiv-kobo-pages
+  queue: max
+
+jobs:
+  publish:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      SITE_DIR: ${{ runner.temp }}/arxiv-kobo-library
+      LIBRARY_REF: refs/heads/arxiv-kobo-library
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --locked
+
+      - uses: actions/configure-pages@v5
+        id: pages
+
+      - name: Check delivery configuration
+        if: inputs.url != ''
+        env:
+          INSTAPAPER_USERNAME: ${{ secrets.INSTAPAPER_USERNAME }}
+        run: |
+          if [[ -z "$INSTAPAPER_USERNAME" ]]; then
+            echo "::error::Set the INSTAPAPER_USERNAME Actions secret before sending a paper."
+            exit 1
+          fi
+
+      - name: Restore the article library
+        run: |
+          if git ls-remote --exit-code origin "$LIBRARY_REF"; then
+            git fetch --no-tags origin "$LIBRARY_REF"
+            git worktree add --detach "$SITE_DIR" FETCH_HEAD
+          else
+            status=$?
+            if [[ "$status" != 2 ]]; then
+              exit "$status"
+            fi
+            git worktree add --detach "$SITE_DIR" HEAD
+            git -C "$SITE_DIR" switch --orphan arxiv-kobo-library
+          fi
+
+      - name: Build the paper
+        id: build
+        if: inputs.url != ''
+        env:
+          ARXIV_URL: ${{ inputs.url }}
+          ARXIV_KOBO_PUBLIC_BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          page=$(uv run --locked python -m arxiv_kobo --site-dir "$SITE_DIR" build "$ARXIV_URL")
+          identifier=$(uv run --locked python -c '
+          import sys
+          from arxiv_kobo.rendering import read_generated_article
+
+          print(read_generated_article(sys.argv[1]).source_url.removeprefix("https://arxiv.org/abs/"))
+          ' "$page")
+          echo "identifier=$identifier" >> "$GITHUB_OUTPUT"
+
+      - name: Initialize the library homepage
+        if: inputs.url == ''
+        run: |
+          if [[ ! -f "$SITE_DIR/index.html" ]]; then
+            uv run --locked python -c 'from arxiv_kobo.rendering import render_index; print(render_index([]), end="")' > "$SITE_DIR/index.html"
+          fi
+
+      - name: Preserve the library for the next run
+        run: |
+          git -C "$SITE_DIR" config user.name 'github-actions[bot]'
+          git -C "$SITE_DIR" config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C "$SITE_DIR" add -- index.html
+          if [[ -d "$SITE_DIR/articles" ]]; then
+            git -C "$SITE_DIR" add -A -- articles
+          fi
+          if ! git -C "$SITE_DIR" diff --cached --quiet; then
+            git -C "$SITE_DIR" commit -m 'Update the arXiv article library'
+            git -C "$SITE_DIR" push origin "HEAD:$LIBRARY_REF"
+          fi
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ env.SITE_DIR }}
+      - uses: actions/deploy-pages@v4
+        id: deployment
+
+      - name: Save to Instapaper
+        if: inputs.url != ''
+        env:
+          ARXIV_KOBO_PUBLIC_BASE_URL: ${{ steps.pages.outputs.base_url }}
+          ARXIV_ID: ${{ steps.build.outputs.identifier }}
+          INSTAPAPER_USERNAME: ${{ secrets.INSTAPAPER_USERNAME }}
+          INSTAPAPER_PASSWORD: ${{ secrets.INSTAPAPER_PASSWORD }}
+        run: uv run --locked python -m arxiv_kobo --site-dir "$SITE_DIR" --wait 120 save "$ARXIV_ID"

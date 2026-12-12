@@ -1,0 +1,11 @@
+[project]
+name = "arxiv-kobo"
+version = "0.1.0"
+description = "Send Kobo-friendly arXiv papers to Instapaper"
+requires-python = ">=3.11"
+dependencies = [
+  "beautifulsoup4==4.13.4",
+  "pillow==11.3.0",
+  "pymupdf==1.26.4",
+  "requests==2.32.4",
+]

@@ -25,7 +25,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     env:
-      SITE_DIR: ${{ runner.temp }}/arxiv-kobo-library
       LIBRARY_REF: refs/heads/arxiv-kobo-library
     steps:
       - uses: actions/checkout@v4
@@ -47,6 +46,9 @@ jobs:
             echo "::error::Set the INSTAPAPER_USERNAME Actions secret before sending a paper."
             exit 1
           fi
+
+      - name: Set the library directory
+        run: echo "SITE_DIR=$RUNNER_TEMP/arxiv-kobo-library" >> "$GITHUB_ENV"
 
       - name: Restore the article library
         run: |

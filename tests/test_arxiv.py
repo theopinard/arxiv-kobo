@@ -23,6 +23,8 @@ from arxiv_kobo.arxiv import (
     unwrap_citations,
 )
 
+from arxiv_kobo.equations import render_equations
+
 
 class RasterImageTests(unittest.TestCase):
     def test_localizes_transparent_images_and_reuses_duplicate_downloads(self):
@@ -195,6 +197,21 @@ class ArxivMarkupTests(unittest.TestCase):
             [child.name for child in figure.children if getattr(child, "name", None)],
             ["img", "img", "figcaption"],
         )
+
+    def test_inline_equations_stay_in_the_sentence_as_text(self):
+        soup = BeautifulSoup("""
+            <article><p>Where <math display="inline" id="inline">
+              <semantics><msub><mi>n</mi><mi>v</mi></msub>
+              <annotation encoding="application/x-tex">n_v</annotation></semantics>
+            </math> is the count.</p></article>
+        """, "html.parser")
+        with tempfile.TemporaryDirectory() as directory:
+            assets = Path(directory)
+            render_equations(soup.article, assets, "https://example.test/paper/")
+            self.assertEqual(list(assets.iterdir()), [])
+        self.assertEqual(soup.p.get_text(), "Where nv is the count.")
+        self.assertEqual(soup.select_one("#inline > sub").text, "v")
+        self.assertIsNone(soup.find(["math", "img"]))
 
     def test_equation_layout_table_becomes_plain_math_block(self) -> None:
         soup = BeautifulSoup(

@@ -38,7 +38,6 @@ blockquote {
   padding-left: 1rem;
   border-left: 3px solid #999;
 }
-img.inline-equation { display: inline; margin: 0; vertical-align: middle; }
 img.display-equation { margin: 0.5rem 0; }
 """.strip()
 

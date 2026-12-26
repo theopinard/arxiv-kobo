@@ -2,7 +2,7 @@
 
 Turn an arXiv paper into a reader-friendly web page and save it to Instapaper in one command. On your Kobo, the paper appears under **More → My Articles** after syncing over Wi-Fi.
 
-The converter comes from [vrac](https://github.com/theopinard/vrac). It reads arXiv's semantic HTML in document order, uses the matching PDF to crop complex figures and formatted tables, and hosts all images as non-progressive RGB JPEGs. This preserves the image format that worked on Kobo in the original project. Chromium captures MathML as JPEGs with formula text alternatives, and algorithm indentation is preserved in the article text. The first illustration is advertised as the preview image through Open Graph metadata.
+The converter comes from [vrac](https://github.com/theopinard/vrac). It reads arXiv's semantic HTML in document order, uses the matching PDF to crop complex figures and formatted tables, and hosts all images as non-progressive RGB JPEGs. This preserves the image format that worked on Kobo in the original project. Chromium captures standalone equations as JPEGs with formula text alternatives, while inline equations are rendered as ordinary HTML text, and algorithm indentation is preserved in the article text. The first illustration is advertised as the preview image through Open Graph metadata.
 
 ## Use GitHub Pages
 

@@ -1,4 +1,4 @@
-"""Render MathML as Kobo-compatible images with text alternatives."""
+"""Render standalone equations as images and inline formulas as HTML text."""
 
 from __future__ import annotations
 
@@ -10,8 +10,50 @@ from bs4 import Tag
 from PIL import Image, ImageChops
 
 
+def inline_math_parts(element: Tag) -> list[str | Tag]:
+    """Translate presentation MathML into ordinary inline HTML."""
+    if element.name in {"mi", "mn", "mo", "mtext", "ms"}:
+        return [element.get_text()]
+    if element.name in {"annotation", "annotation-xml", "mphantom"}:
+        return []
+    children = element.find_all(recursive=False)
+    if element.name in {"math", "semantics", "mrow", "mstyle", "mpadded"}:
+        return [part for child in children for part in inline_math_parts(child)]
+    if element.name == "mspace":
+        return [" "]
+    script_tags = {"msub": ("sub",), "msup": ("sup",), "msubsup": ("sub", "sup")}
+    if element.name in script_tags:
+        base, *scripts = children
+        parts = inline_math_parts(base)
+        for name, script in zip(script_tags[element.name], scripts, strict=True):
+            tag = Tag(name=name)
+            tag.extend(inline_math_parts(script))
+            parts.append(tag)
+        return parts
+    if element.name == "mfrac" and len(children) == 2:
+        numerator, denominator = children
+        return ["(", *inline_math_parts(numerator), ")/(", *inline_math_parts(denominator), ")"]
+    if element.name == "msqrt":
+        return ["√(", *[part for child in children for part in inline_math_parts(child)], ")"]
+    raise ValueError(f"Unsupported inline MathML element: {element.name}")
+
+
 def render_equations(article: Tag, assets: Path, asset_base_url: str) -> None:
-    equations = article.find_all("math")
+    equations = []
+    for math in article.find_all("math"):
+        if math.get("display") == "block":
+            equations.append(math)
+            continue
+        inline = Tag(name="span")
+        if math.get("id"):
+            inline["id"] = math["id"]
+        try:
+            inline.extend(inline_math_parts(math))
+        except ValueError:
+            annotation = math.find("annotation")
+            formula = math.get("alttext") or (annotation.get_text() if annotation else math.get_text())
+            inline.append(formula)
+        math.replace_with(inline)
     if not equations:
         return
 
@@ -36,7 +78,6 @@ def render_equations(article: Tag, assets: Path, asset_base_url: str) -> None:
             formulas = page.locator(".formula")
             for index, math in enumerate(equations):
                 alt = math.get("alttext") or math.get_text(" ", strip=True)
-                display = math.get("display") == "block"
                 anchor = math.attrs.pop("id", None)
                 key = str(math)
                 attributes = rendered.get(key)
@@ -55,7 +96,7 @@ def render_equations(article: Tag, assets: Path, asset_base_url: str) -> None:
                         "src": urljoin(asset_base_url, filename),
                         "width": str(round(width / scale)),
                         "height": str(round(height / scale)),
-                        "class": "display-equation" if display else "inline-equation",
+                        "class": "display-equation",
                     }
                     rendered[key] = attributes
                 replacement = Tag(name="img", attrs={**attributes, "alt": alt})

@@ -1143,6 +1143,21 @@ def sanitize_article(article: Tag, source_url: str, asset_base_url: str) -> None
         abstract_title.name = "h2"
         abstract_title.string = "Abstract"
 
+    # LaTeXML supplies its own markers and hides the browser's with CSS.
+    # The simplified page uses native list markers instead.
+    for marker in article.select("ul > li > .ltx_tag_item, ol > li > .ltx_tag_item"):
+        marker.decompose()
+
+    # Preserve text weight when the LaTeXML font classes are stripped.
+    for span in article.select("span.ltx_font_bold, span.ltx_font_bolditalic"):
+        if span.find_parent("math") is None:
+            span.name = "strong"
+            if {"ltx_font_italic", "ltx_font_bolditalic"}.intersection(span.get("class", [])):
+                emphasis = Tag(name="em")
+                for child in list(span.contents):
+                    emphasis.append(child.extract())
+                span.append(emphasis)
+
     for link in article.find_all("a", href=True):
         href = str(link["href"])
         target = urljoin(

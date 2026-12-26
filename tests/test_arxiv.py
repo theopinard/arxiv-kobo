@@ -93,6 +93,22 @@ class ArxivUrlTests(unittest.TestCase):
 
 
 class ArxivMarkupTests(unittest.TestCase):
+    def test_sanitizer_preserves_native_lists_and_bold_text(self):
+        soup = BeautifulSoup("""
+            <article><ul class="ltx_itemize"><li class="ltx_item">
+                <span class="ltx_tag ltx_tag_item">•</span>
+                <div><p><span class="ltx_text ltx_font_bold">Main point</span></p></div>
+                <ol start="3"><li><span class="ltx_tag_item">3.</span>
+                    <span class="ltx_font_bold ltx_font_italic">Nested point</span>
+                </li></ol>
+            </li></ul></article>
+        """, "html.parser")
+        sanitize_article(soup.article, "https://arxiv.org/html/123v1", "https://example.test/paper/")
+        self.assertEqual(soup.select_one("ul > li p > strong").text, "Main point")
+        self.assertEqual(soup.select_one("ol[start='3'] > li > strong > em").text, "Nested point")
+        self.assertNotIn("•", soup.article.text)
+        self.assertNotIn("3.", soup.article.text)
+
     def test_only_outer_data_table_is_rendered(self) -> None:
         soup = BeautifulSoup(
             """

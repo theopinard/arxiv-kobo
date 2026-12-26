@@ -27,7 +27,8 @@ blockquote {
   padding-left: 1rem;
   border-left: 3px solid #999;
 }
-math[display="block"] { margin: 1rem auto; overflow-x: auto; }</style><meta content="2607-12246v1" name="arxiv-kobo-slug"/><meta content="https://arxiv.org/abs/2607.12246v1" name="arxiv-kobo-source-url"/><meta content="Proximity Features: Privacy-Compliant Cold-Start Personalization at Airbnb" name="arxiv-kobo-title"/><meta content="Wei Jiang, Bin Xu, Hui Gao, Bharathi Thangamani, Weiwei Guo, Sundar Srinivasavaradhan, Tracy Yu, Huiji Gao, Michael Kinoti" name="arxiv-kobo-author"/><meta content="arXiv:2607.12246v1" name="arxiv-kobo-publication"/><meta content="14 Jul 2026" name="arxiv-kobo-published"/></head><body><p class="library-link"><a href="https://theopinard.github.io/arxiv-kobo/">All articles</a></p><article><h1>Proximity Features: Privacy-Compliant Cold-Start Personalization at Airbnb</h1><p class="article-meta">Wei Jiang, Bin Xu, Hui Gao, Bharathi Thangamani, Weiwei Guo, Sundar Srinivasavaradhan, Tracy Yu, Huiji Gao, Michael Kinoti · arXiv:2607.12246v1 · 14 Jul 2026</p><p class="article-meta">Original: <a href="https://arxiv.org/html/2607.12246v1">arXiv HTML</a> · <a href="https://arxiv.org/pdf/2607.12246v1">PDF</a></p>
+img.inline-equation { display: inline; margin: 0; vertical-align: middle; }
+img.display-equation { margin: 0.5rem 0; }</style><meta content="2607-12246v1" name="arxiv-kobo-slug"/><meta content="https://arxiv.org/abs/2607.12246v1" name="arxiv-kobo-source-url"/><meta content="Proximity Features: Privacy-Compliant Cold-Start Personalization at Airbnb" name="arxiv-kobo-title"/><meta content="Wei Jiang, Bin Xu, Hui Gao, Bharathi Thangamani, Weiwei Guo, Sundar Srinivasavaradhan, Tracy Yu, Huiji Gao, Michael Kinoti" name="arxiv-kobo-author"/><meta content="arXiv:2607.12246v1" name="arxiv-kobo-publication"/><meta content="14 Jul 2026" name="arxiv-kobo-published"/><meta content="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/figure-1.jpg" property="og:image"/></head><body><p class="library-link"><a href="https://theopinard.github.io/arxiv-kobo/">All articles</a></p><article><h1>Proximity Features: Privacy-Compliant Cold-Start Personalization at Airbnb</h1><p class="article-meta">Wei Jiang, Bin Xu, Hui Gao, Bharathi Thangamani, Weiwei Guo, Sundar Srinivasavaradhan, Tracy Yu, Huiji Gao, Michael Kinoti · arXiv:2607.12246v1 · 14 Jul 2026</p><p class="article-meta">Original: <a href="https://arxiv.org/html/2607.12246v1">arXiv HTML</a> · <a href="https://arxiv.org/pdf/2607.12246v1">PDF</a></p>
 <span><span><span><span>Conference: </span>KDD Workshop on Two-sided Marketplace Optimization; August 9, 2026; Jeju, South Korea</span><span><span>CCS: </span>Information systems Recommender systems</span><span><span>CCS: </span>Information systems Personalization</span><span><span>CCS: </span>Information systems Search personalization</span><span><span>CCS: </span>Security and privacy Privacy protections</span></span></span>
 <div id="abstract1"><h2>Abstract</h2>
 <p id="abstract1.1">Personalization in two-sided marketplaces relies heavily on user-level features,
@@ -105,7 +106,7 @@ personalization is otherwise unavailable.</p>
 <div id="S1.I1.i1.p1">
 <p id="S1.I1.i1.p1.1"><strong id="S1.I1.i1.p1.1.1">New features via proximity key.</strong> Proximity Features introduces
 a <em id="S1.I1.i1.p1.1.2">proximity key</em>—a compact identifier for a local geographic group
-of <math alttext="\sim" class="ltx_Math" display="inline" id="S1.I1.i1.p1.m1" intent=":literal"><semantics><mo>∼</mo><annotation encoding="application/x-tex">\sim</annotation></semantics></math>1,000 users—that serves as a privacy-safe analog to
+of <img alt="\sim" class="inline-equation" height="27" id="S1.I1.i1.p1.m1" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-1.jpg" width="21"/>1,000 users—that serves as a privacy-safe analog to
 <span id="S1.I1.i1.p1.1.3">user_id</span> in ML feature pipelines, enabling a new class of
 aggregated user-level features accessible across search ranking,
 recommendation, and marketing surfaces without requiring a persistent
@@ -180,17 +181,17 @@ a representative distribution of human traffic.</p>
 <div id="S2.SS2.p1">
 <p id="S2.SS2.p1.1">A <em id="S2.SS2.p1.1.1">proximity key</em> uniquely identifies a geographic bucket of users. It
 is constructed from three components:</p>
-<p><math alttext="\text{key}=\text{base64}\bigl(\lfloor\text{lat}\times s\rfloor,\;\lfloor\text{lng}\times s\rfloor,\;h(\text{ip})\bmod b\bigr)" class="ltx_Math" display="block" id="S2.E1.m1" intent=":literal"><semantics><mrow><mtext>key</mtext><mo>=</mo><mrow><mtext>base64</mtext><mo lspace="0em" rspace="0em">​</mo><mrow><mo maxsize="1.200em" minsize="1.200em">(</mo><mrow><mo stretchy="false">⌊</mo><mrow><mtext>lat</mtext><mo lspace="0.222em" rspace="0.222em">×</mo><mi>s</mi></mrow><mo stretchy="false">⌋</mo></mrow><mo>,</mo><mrow><mo stretchy="false">⌊</mo><mrow><mtext>lng</mtext><mo lspace="0.222em" rspace="0.222em">×</mo><mi>s</mi></mrow><mo stretchy="false">⌋</mo></mrow><mo>,</mo><mrow><mrow><mi>h</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mtext>ip</mtext><mo stretchy="false">)</mo></mrow></mrow><mo>mod</mo><mi>b</mi></mrow><mo maxsize="1.200em" minsize="1.200em">)</mo></mrow></mrow></mrow><annotation encoding="application/x-tex">\text{key}=\text{base64}\bigl(\lfloor\text{lat}\times s\rfloor,\;\lfloor\text{lng}\times s\rfloor,\;h(\text{ip})\bmod b\bigr)</annotation></semantics></math> (1)</p>
-<p id="S2.SS2.p1.2">where <math alttext="s" class="ltx_Math" display="inline" id="S2.SS2.p1.m1" intent=":literal"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> is the <em id="S2.SS2.p1.2.1">proximity scalar</em> controlling geographic tile size, <math alttext="b" class="ltx_Math" display="inline" id="S2.SS2.p1.m2" intent=":literal"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
-is the number of IP hash buckets within that tile, and <math alttext="h" class="ltx_Math" display="inline" id="S2.SS2.p1.m3" intent=":literal"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> is a deterministic
+<div id="S2.E1"><p><img alt="\text{key}=\text{base64}\bigl(\lfloor\text{lat}\times s\rfloor,\;\lfloor\text{lng}\times s\rfloor,\;h(\text{ip})\bmod b\bigr)" class="display-equation" height="26" id="S2.E1.m1" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-2.jpg" width="342"/>(1)</p></div>
+<p id="S2.SS2.p1.2">where <img alt="s" class="inline-equation" height="28" id="S2.SS2.p1.m1" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-3.jpg" width="15"/> is the <em id="S2.SS2.p1.2.1">proximity scalar</em> controlling geographic tile size, <img alt="b" class="inline-equation" height="28" id="S2.SS2.p1.m2" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-4.jpg" width="16"/>
+is the number of IP hash buckets within that tile, and <img alt="h" class="inline-equation" height="28" id="S2.SS2.p1.m3" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-5.jpg" width="17"/> is a deterministic
 hash function (<span id="S2.SS2.p1.2.2">xxhash64</span> (<a href="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/#reference-7">Collet, 2012</a>) is used for consistency between offline and online paths). The key is base64-encoded for compact storage and transmission.</p>
 </div>
 <div id="S2.SS2.p2">
-<p id="S2.SS2.p2.1">For dense locations (Phase 1 of the clustering algorithm), <math alttext="s" class="ltx_Math" display="inline" id="S2.SS2.p2.m1" intent=":literal"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> corresponds to
-the native precision of the geo-IP coordinates and <math alttext="b&gt;1" class="ltx_Math" display="inline" id="S2.SS2.p2.m2" intent=":literal"><semantics><mrow><mi>b</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b&gt;1</annotation></semantics></math> provides
-sub-location granularity via IP hashing. For sparse locations (Phase 2), <math alttext="s" class="ltx_Math" display="inline" id="S2.SS2.p2.m3" intent=":literal"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
-is set to a coarser quantization factor and <math alttext="b=1" class="ltx_Math" display="inline" id="S2.SS2.p2.m4" intent=":literal"><semantics><mrow><mi>b</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b=1</annotation></semantics></math>. The scalar <math alttext="s" class="ltx_Math" display="inline" id="S2.SS2.p2.m5" intent=":literal"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> and bucket
-count <math alttext="b" class="ltx_Math" display="inline" id="S2.SS2.p2.m6" intent=":literal"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> are determined per tile by the adaptive clustering algorithm described
+<p id="S2.SS2.p2.1">For dense locations (Phase 1 of the clustering algorithm), <img alt="s" class="inline-equation" height="28" id="S2.SS2.p2.m1" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-3.jpg" width="15"/> corresponds to
+the native precision of the geo-IP coordinates and <img alt="b&gt;1" class="inline-equation" height="28" id="S2.SS2.p2.m2" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-7.jpg" width="46"/> provides
+sub-location granularity via IP hashing. For sparse locations (Phase 2), <img alt="s" class="inline-equation" height="28" id="S2.SS2.p2.m3" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-3.jpg" width="15"/>
+is set to a coarser quantization factor and <img alt="b=1" class="inline-equation" height="28" id="S2.SS2.p2.m4" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-9.jpg" width="46"/>. The scalar <img alt="s" class="inline-equation" height="28" id="S2.SS2.p2.m5" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-3.jpg" width="15"/> and bucket
+count <img alt="b" class="inline-equation" height="28" id="S2.SS2.p2.m6" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-4.jpg" width="16"/> are determined per tile by the adaptive clustering algorithm described
 next.</p>
 </div>
 <div id="S2.SS2.p3">
@@ -211,21 +212,21 @@ the proximity key instead to serve anonymous and cold-start users.</p>
 <h3><span>2.3. </span>Adaptive Clustering Algorithm</h3>
 <div id="S2.SS3.p1">
 <p id="S2.SS3.p1.1">Proximity bucketing is motivated by the following <em id="S2.SS3.p1.1.1">constrained spatial
-partitioning</em> objective. Let <math alttext="\mathcal{L}=\{(l_{i},g_{i},n_{i})\}_{i=1}^{N}" class="ltx_Math" display="inline" id="S2.SS3.p1.m1" intent=":literal"><semantics><mrow><mi class="ltx_font_mathcaligraphic">ℒ</mi><mo>=</mo><msubsup><mrow><mo stretchy="false">{</mo><mrow><mo stretchy="false">(</mo><msub><mi>l</mi><mi>i</mi></msub><mo>,</mo><msub><mi>g</mi><mi>i</mi></msub><mo>,</mo><msub><mi>n</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><mo stretchy="false">}</mo></mrow><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></msubsup></mrow><annotation encoding="application/x-tex">\mathcal{L}=\{(l_{i},g_{i},n_{i})\}_{i=1}^{N}</annotation></semantics></math> be
-the set of <math alttext="N" class="ltx_Math" display="inline" id="S2.SS3.p1.m2" intent=":literal"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+partitioning</em> objective. Let <img alt="\mathcal{L}=\{(l_{i},g_{i},n_{i})\}_{i=1}^{N}" class="inline-equation" height="37" id="S2.SS3.p1.m1" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-12.jpg" width="154"/> be
+the set of <img alt="N" class="inline-equation" height="28" id="S2.SS3.p1.m2" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-13.jpg" width="19"/>
 distinct latitude/longitude pairs with their associated user counts. A spatially
-contiguous partition <math alttext="\mathcal{P}=\{B_{1},\ldots,B_{m}\}" class="ltx_Math" display="inline" id="S2.SS3.p1.m3" intent=":literal"><semantics><mrow><mi class="ltx_font_mathcaligraphic">𝒫</mi><mo>=</mo><mrow><mo stretchy="false">{</mo><msub><mi>B</mi><mn>1</mn></msub><mo>,</mo><mi mathvariant="normal">…</mi><mo>,</mo><msub><mi>B</mi><mi>m</mi></msub><mo stretchy="false">}</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal{P}=\{B_{1},\ldots,B_{m}\}</annotation></semantics></math> of <math alttext="\mathcal{L}" class="ltx_Math" display="inline" id="S2.SS3.p1.m4" intent=":literal"><semantics><mi class="ltx_font_mathcaligraphic">ℒ</mi><annotation encoding="application/x-tex">\mathcal{L}</annotation></semantics></math> is
-sought that maximizes the number of buckets <math alttext="m" class="ltx_Math" display="inline" id="S2.SS3.p1.m5" intent=":literal"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>—preserving the finest
+contiguous partition <img alt="\mathcal{P}=\{B_{1},\ldots,B_{m}\}" class="inline-equation" height="28" id="S2.SS3.p1.m3" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-14.jpg" width="137"/> of <img alt="\mathcal{L}" class="inline-equation" height="28" id="S2.SS3.p1.m4" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-15.jpg" width="19"/> is
+sought that maximizes the number of buckets <img alt="m" class="inline-equation" height="28" id="S2.SS3.p1.m5" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-16.jpg" width="21"/>—preserving the finest
 geographic granularity—subject to a minimum bucket size constraint:</p>
-<p><math alttext="\max_{|\mathcal{P}|}\quad\text{s.t.}\quad\sum_{i:(l_{i},g_{i},n_{i})\in B_{j}}n_{i}\;\geq\;T\quad\forall\,B_{j}\in\mathcal{P}" class="ltx_math_unparsed" display="block" id="S2.E2.m1" intent=":literal"><semantics><mrow><mi>max</mi><msub><mrow></mrow><mrow><mo stretchy="false">|</mo><mi class="ltx_font_mathcaligraphic">𝒫</mi><mo stretchy="false">|</mo></mrow></msub><mtext>s.t.</mtext><mo movablelimits="false">∑</mo><msub><mrow></mrow><mrow><mi>i</mi><mo lspace="0.278em" rspace="0.278em">:</mo><mrow><mrow><mo stretchy="false">(</mo><msub><mi>l</mi><mi>i</mi></msub><mo>,</mo><msub><mi>g</mi><mi>i</mi></msub><mo>,</mo><msub><mi>n</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><mo>∈</mo><msub><mi>B</mi><mi>j</mi></msub></mrow></mrow></msub><mi>n</mi><msub><mrow></mrow><mi>i</mi></msub><mo rspace="0.558em">≥</mo><mi>T</mi><mo lspace="0.167em" rspace="0.337em">∀</mo><mi>B</mi><msub><mrow></mrow><mi>j</mi></msub><mo>∈</mo><mi class="ltx_font_mathcaligraphic">𝒫</mi></mrow><annotation encoding="application/x-tex">\max_{|\mathcal{P}|}\quad\text{s.t.}\quad\sum_{i:(l_{i},g_{i},n_{i})\in B_{j}}n_{i}\;\geq\;T\quad\forall\,B_{j}\in\mathcal{P}</annotation></semantics></math> (2)</p>
-<p id="S2.SS3.p1.2">where <math alttext="T" class="ltx_Math" display="inline" id="S2.SS3.p1.m6" intent=":literal"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> is the target bucket size. The spatial contiguity requirement ensures
-that each bucket corresponds to a geographic neighborhood; maximizing <math alttext="m" class="ltx_Math" display="inline" id="S2.SS3.p1.m7" intent=":literal"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
-preserves the finest granularity possible. The threshold <math alttext="T\approx 1{,}000" class="ltx_Math" display="inline" id="S2.SS3.p1.m8" intent=":literal"><semantics><mrow><mi>T</mi><mo>≈</mo><mn>1,000</mn></mrow><annotation encoding="application/x-tex">T\approx 1{,}000</annotation></semantics></math> ensures each bucket
+<div id="S2.E2"><p><img alt="\max_{|\mathcal{P}|}\quad\text{s.t.}\quad\sum_{i:(l_{i},g_{i},n_{i})\in B_{j}}n_{i}\;\geq\;T\quad\forall\,B_{j}\in\mathcal{P}" class="display-equation" height="31" id="S2.E2.m1" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-17.jpg" width="323"/>(2)</p></div>
+<p id="S2.SS3.p1.2">where <img alt="T" class="inline-equation" height="28" id="S2.SS3.p1.m6" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-18.jpg" width="17"/> is the target bucket size. The spatial contiguity requirement ensures
+that each bucket corresponds to a geographic neighborhood; maximizing <img alt="m" class="inline-equation" height="28" id="S2.SS3.p1.m7" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-16.jpg" width="21"/>
+preserves the finest granularity possible. The threshold <img alt="T\approx 1{,}000" class="inline-equation" height="28" id="S2.SS3.p1.m8" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-20.jpg" width="78"/> ensures each bucket
 aggregates over sufficiently many users, serving a dual objective: it
-is intended to provide a <math alttext="k" class="ltx_Math" display="inline" id="S2.SS3.p1.m9" intent=":literal"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-anonymity-like privacy
+is intended to provide a <img alt="k" class="inline-equation" height="28" id="S2.SS3.p1.m9" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-21.jpg" width="16"/>-anonymity-like privacy
 property (<a href="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/#reference-21">Sweeney, 2002</a>), and it provides enough observations
 for stable estimation of user-level features (e.g., destination distributions).
-Because the algorithm is greedy, <math alttext="T" class="ltx_Math" display="inline" id="S2.SS3.p1.m10" intent=":literal"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> is a target rather
+Because the algorithm is greedy, <img alt="T" class="inline-equation" height="28" id="S2.SS3.p1.m10" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-18.jpg" width="17"/> is a target rather
 than a strict guarantee—some buckets may be smaller, particularly in
 low-traffic regions assigned at the coarsest resolution.</p>
 </div>
@@ -239,105 +240,85 @@ theoretical approximation guarantees, a greedy two-phase heuristic is proposed
 that exploits the structure of geo-IP data for computational efficiency and
 practical effectiveness (Algorithm <a href="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/#algorithm1"><span>1</span></a>).</p>
 </div>
-<figure id="algorithm1">
-<figcaption><span><strong id="algorithm1.3">Algorithm 1</strong> </span>Adaptive Proximity Clustering</figcaption>
+<section id="algorithm1">
+<h4><span><strong id="algorithm1.3">Algorithm 1</strong> </span>Adaptive Proximity Clustering</h4>
 <div id="algorithm1.4">
-<div id="algorithm1.4.1">
-<span id="algorithm1.4.1.1"><strong id="algorithm1.4.1.1.1">Input:</strong> </span>Set of (lat, lng, ip) tuples from consented site visits; target bucket size <math alttext="T" class="ltx_Math" display="inline" id="algorithm1.m1" intent=":literal"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>; minimum IP count <math alttext="n_{\text{ip}}^{\min}" class="ltx_Math" display="inline" id="algorithm1.m2" intent=":literal"><semantics><msubsup><mi>n</mi><mtext>ip</mtext><mi>min</mi></msubsup><annotation encoding="application/x-tex">n_{\text{ip}}^{\min}</annotation></semantics></math>; scalar range <math alttext="[e_{\min},e_{\max}]" class="ltx_Math" display="inline" id="algorithm1.m3" intent=":literal"><semantics><mrow><mo stretchy="false">[</mo><msub><mi>e</mi><mi>min</mi></msub><mo>,</mo><msub><mi>e</mi><mi>max</mi></msub><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[e_{\min},e_{\max}]</annotation></semantics></math>; ratio threshold <math alttext="\rho" class="ltx_Math" display="inline" id="algorithm1.m4" intent=":literal"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>
-</div>
-<div id="algorithm1.4.2"><span id="algorithm1.4.2.1"><strong id="algorithm1.4.2.1.1">Output:</strong> </span>Proximity key assignment for each (lat, lng) pair
-</div>
-<div id="algorithm1.4.3"><span id="algorithm1.4.3.1">// </span><span id="algorithm1.4.3.2">Phase 1: Dense locations --- zoom in via IP hash buckets </span>
-</div>
-<div id="algorithm1.4.4">
-<span><strong id="algorithm1.4.4.1">1</strong></span>
+<p id="algorithm1.4.1"><span id="algorithm1.4.1.1"><strong id="algorithm1.4.1.1.1">Input:</strong> </span>Set of (lat, lng, ip) tuples from consented site visits; target bucket size <img alt="T" class="inline-equation" height="28" id="algorithm1.m1" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-18.jpg" width="17"/>; minimum IP count <img alt="n_{\text{ip}}^{\min}" class="inline-equation" height="30" id="algorithm1.m2" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-24.jpg" width="39"/>; scalar range <img alt="[e_{\min},e_{\max}]" class="inline-equation" height="28" id="algorithm1.m3" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-25.jpg" width="94"/>; ratio threshold <img alt="\rho" class="inline-equation" height="28" id="algorithm1.m4" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-26.jpg" width="16"/>
+</p>
+<p id="algorithm1.4.2"><span id="algorithm1.4.2.1"><strong id="algorithm1.4.2.1.1">Output:</strong> </span>Proximity key assignment for each (lat, lng) pair
+</p>
+<p id="algorithm1.4.3"><span id="algorithm1.4.3.1">// </span><span id="algorithm1.4.3.2">Phase 1: Dense locations --- zoom in via IP hash buckets </span>
+</p>
+<p id="algorithm1.4.4"><span><strong id="algorithm1.4.4.1">1</strong></span>
 <strong id="algorithm1.4.4.2">foreach</strong> <em id="algorithm1.4.4.3">unique (lat, lng) pair</em> <strong id="algorithm1.4.4.4">do</strong>
-</div>
-<div id="algorithm1.4.5"> <span> </span>
-              <span><strong id="algorithm1.4.5.1">2</strong></span>
-<math alttext="n_{v}\leftarrow" class="ltx_Math" display="inline" id="algorithm1.m5" intent=":literal"><semantics><mrow><msub><mi>n</mi><mi>v</mi></msub><mo stretchy="false">←</mo><mphantom></mphantom></mrow><annotation encoding="application/x-tex">n_{v}\leftarrow</annotation></semantics></math> number of unique users at (lat, lng);
-</div>
-<div id="algorithm1.4.6"> <span> </span>
-              <span><strong id="algorithm1.4.6.1">3</strong></span>
-<math alttext="n_{\text{ip}}\leftarrow" class="ltx_Math" display="inline" id="algorithm1.m6" intent=":literal"><semantics><mrow><msub><mi>n</mi><mtext>ip</mtext></msub><mo stretchy="false">←</mo><mphantom></mphantom></mrow><annotation encoding="application/x-tex">n_{\text{ip}}\leftarrow</annotation></semantics></math> number of unique IP addresses at (lat, lng);
-</div>
-<div id="algorithm1.4.7"> <span> </span>
-              <span><strong id="algorithm1.4.7.1">4</strong></span>
-<strong id="algorithm1.4.7.2">if</strong> <em id="algorithm1.4.7.3"><math alttext="n_{v}\geq T" class="ltx_Math" display="inline" id="algorithm1.m7" intent=":literal"><semantics><mrow><msub><mi>n</mi><mi>v</mi></msub><mo>≥</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">n_{v}\geq T</annotation></semantics></math> <strong id="algorithm1.4.7.3.1">and</strong> <math alttext="n_{\text{ip}}\geq n_{\text{ip}}^{\min}" class="ltx_Math" display="inline" id="algorithm1.m8" intent=":literal"><semantics><mrow><msub><mi>n</mi><mtext class="ltx_mathvariant_italic">ip</mtext></msub><mo>≥</mo><msubsup><mi>n</mi><mtext class="ltx_mathvariant_italic">ip</mtext><mi>min</mi></msubsup></mrow><annotation encoding="application/x-tex">n_{\text{ip}}\geq n_{\text{ip}}^{\min}</annotation></semantics></math></em> <strong id="algorithm1.4.7.4">then</strong>
-</div>
-<div id="algorithm1.4.8"> <span> </span>  <span> </span>
-              <span><strong id="algorithm1.4.8.1">5</strong></span>
-<math alttext="b\leftarrow\lceil n_{v}/T\rceil" class="ltx_Math" display="inline" id="algorithm1.m9" intent=":literal"><semantics><mrow><mi>b</mi><mo stretchy="false">←</mo><mrow><mo stretchy="false">⌈</mo><mrow><msub><mi>n</mi><mi>v</mi></msub><mo>/</mo><mi>T</mi></mrow><mo stretchy="false">⌉</mo></mrow></mrow><annotation encoding="application/x-tex">b\leftarrow\lceil n_{v}/T\rceil</annotation></semantics></math>;
-</div>
-<div id="algorithm1.4.9"> <span> </span>  <span> </span>
-              <span><strong id="algorithm1.4.9.1">6</strong></span>
-            Assign each user to bucket <math alttext="({\text{lat}},\;{\text{lng}},\;h(\text{ip})\bmod b)" class="ltx_Math" display="inline" id="algorithm1.m10" intent=":literal"><semantics><mrow><mo stretchy="false">(</mo><mtext>lat</mtext><mo>,</mo><mtext>lng</mtext><mo>,</mo><mrow><mrow><mi>h</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mtext>ip</mtext><mo stretchy="false">)</mo></mrow></mrow><mo>mod</mo><mi>b</mi></mrow><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">({\text{lat}},\;{\text{lng}},\;h(\text{ip})\bmod b)</annotation></semantics></math>;
-</div>
-<div id="algorithm1.4.10"> <span> </span>  <span> </span>
-              <span><strong id="algorithm1.4.10.1">7</strong></span>
+</p>
+<p id="algorithm1.4.5">   <span><strong id="algorithm1.4.5.1">2</strong></span>
+<img alt="n_{v}\leftarrow" class="inline-equation" height="28" id="algorithm1.m5" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-27.jpg" width="53"/> number of unique users at (lat, lng);
+</p>
+<p id="algorithm1.4.6">   <span><strong id="algorithm1.4.6.1">3</strong></span>
+<img alt="n_{\text{ip}}\leftarrow" class="inline-equation" height="31" id="algorithm1.m6" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-28.jpg" width="57"/> number of unique IP addresses at (lat, lng);
+</p>
+<p id="algorithm1.4.7">   <span><strong id="algorithm1.4.7.1">4</strong></span>
+<strong id="algorithm1.4.7.2">if</strong> <em id="algorithm1.4.7.3"><img alt="n_{v}\geq T" class="inline-equation" height="28" id="algorithm1.m7" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-29.jpg" width="56"/> <strong id="algorithm1.4.7.3.1">and</strong> <img alt="n_{\text{ip}}\geq n_{\text{ip}}^{\min}" class="inline-equation" height="30" id="algorithm1.m8" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-30.jpg" width="82"/></em> <strong id="algorithm1.4.7.4">then</strong>
+</p>
+<p id="algorithm1.4.8">      <span><strong id="algorithm1.4.8.1">5</strong></span>
+<img alt="b\leftarrow\lceil n_{v}/T\rceil" class="inline-equation" height="28" id="algorithm1.m9" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-31.jpg" width="102"/>;
+</p>
+<p id="algorithm1.4.9">      <span><strong id="algorithm1.4.9.1">6</strong></span>
+            Assign each user to bucket <img alt="({\text{lat}},\;{\text{lng}},\;h(\text{ip})\bmod b)" class="inline-equation" height="28" id="algorithm1.m10" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-32.jpg" width="164"/>;
+</p>
+<p id="algorithm1.4.10">      <span><strong id="algorithm1.4.10.1">7</strong></span>
             Mark (lat, lng) as <em id="algorithm1.4.10.2">assigned</em>;
+</p>
+<p id="algorithm1.4.11"><span id="algorithm1.4.11.1">// </span><span id="algorithm1.4.11.2">Phase 2: Sparse locations --- zoom out via multi-pass coarsening </span>
+</p>
+<p id="algorithm1.4.12"><span><strong id="algorithm1.4.12.1">8</strong></span>
+<img alt="R\leftarrow" class="inline-equation" height="28" id="algorithm1.m11" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-33.jpg" width="47"/> all unassigned (lat, lng) pairs;
+</p>
+<p id="algorithm1.4.13"><span><strong id="algorithm1.4.13.1">9</strong></span>
+<strong id="algorithm1.4.13.2">for</strong> <em id="algorithm1.4.13.3"><img alt="e\leftarrow e_{\max}" class="inline-equation" height="28" id="algorithm1.m12" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-34.jpg" width="79"/> <strong id="algorithm1.4.13.3.1">to</strong> <img alt="e_{\min}" class="inline-equation" height="28" id="algorithm1.m13" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-35.jpg" width="39"/></em> <strong id="algorithm1.4.13.4">do</strong>
+</p>
+<p id="algorithm1.4.14">   <span><strong id="algorithm1.4.14.1">10</strong></span>
+<img alt="s\leftarrow 10^{e}" class="inline-equation" height="28" id="algorithm1.m14" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-36.jpg" width="71"/>;
+</p>
+<p id="algorithm1.4.15">   <span><strong id="algorithm1.4.15.1">11</strong></span>
+            Quantize each <img alt="(lat,lng)\in R" class="inline-equation" height="28" id="algorithm1.m15" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-37.jpg" width="110"/> to tile <img alt="(\lfloor lat\cdot s\rfloor,\;\lfloor lng\cdot s\rfloor)" class="inline-equation" height="28" id="algorithm1.m16" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-38.jpg" width="150"/>;
+</p>
+<p id="algorithm1.4.16">   <span><strong id="algorithm1.4.16.1">12</strong></span>
+            Compute <img alt="n_{v}" class="inline-equation" height="28" id="algorithm1.m17" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-39.jpg" width="25"/> per quantized tile;
+</p>
+<p id="algorithm1.4.17">   <span><strong id="algorithm1.4.17.1">13</strong></span>
+<img alt="r\leftarrow" class="inline-equation" height="28" id="algorithm1.m18" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-40.jpg" width="40"/> fraction of tiles with <img alt="n_{v}\geq T" class="inline-equation" height="28" id="algorithm1.m19" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-29.jpg" width="56"/>;
+</p>
+<p id="algorithm1.4.18">   <span><strong id="algorithm1.4.18.1">14</strong></span>
+<strong id="algorithm1.4.18.2">if</strong> <em id="algorithm1.4.18.3"><img alt="r\geq\rho" class="inline-equation" height="28" id="algorithm1.m20" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-42.jpg" width="42"/> <strong id="algorithm1.4.18.3.1">or</strong> <img alt="e=e_{\min}" class="inline-equation" height="28" id="algorithm1.m21" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-43.jpg" width="70"/></em> <strong id="algorithm1.4.18.4">then</strong>
+</p>
+<p id="algorithm1.4.19">      <span><strong id="algorithm1.4.19.1">15</strong></span>
+<strong id="algorithm1.4.19.2">foreach</strong> <em id="algorithm1.4.19.3">tile with <img alt="n_{v}\geq T" class="inline-equation" height="28" id="algorithm1.m22" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-29.jpg" width="56"/> <strong id="algorithm1.4.19.3.1">(</strong>or all remaining tiles if <img alt="e=e_{\min}" class="inline-equation" height="28" id="algorithm1.m23" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-43.jpg" width="70"/><strong id="algorithm1.4.19.3.2">)</strong></em> <strong id="algorithm1.4.19.4">do</strong>
+</p>
+<p id="algorithm1.4.20">         <span><strong id="algorithm1.4.20.1">16</strong></span>
+            Assign all (lat, lng) in tile with scalar <img alt="s" class="inline-equation" height="28" id="algorithm1.m24" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-3.jpg" width="15"/> and <img alt="b=1" class="inline-equation" height="28" id="algorithm1.m25" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-9.jpg" width="46"/>;
+</p>
+<p id="algorithm1.4.21">      <span><strong id="algorithm1.4.21.1">17</strong></span>
+<img alt="R\leftarrow R\setminus\text{assigned pairs}" class="inline-equation" height="28" id="algorithm1.m26" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-48.jpg" width="181"/>;
+</p>
+<p id="algorithm1.4.22">      <span><strong id="algorithm1.4.22.1">18</strong></span>
+<strong id="algorithm1.4.22.2">if</strong> <em id="algorithm1.4.22.3"><img alt="R=\emptyset" class="inline-equation" height="28" id="algorithm1.m27" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-49.jpg" width="56"/></em> <strong id="algorithm1.4.22.4">then</strong> <strong id="algorithm1.4.22.5">break</strong>;
+</p>
+<p id="algorithm1.4.23"></p>
 </div>
-<div id="algorithm1.4.11"><span id="algorithm1.4.11.1">// </span><span id="algorithm1.4.11.2">Phase 2: Sparse locations --- zoom out via multi-pass coarsening </span>
-</div>
-<div id="algorithm1.4.12">
-<span><strong id="algorithm1.4.12.1">8</strong></span>
-<math alttext="R\leftarrow" class="ltx_Math" display="inline" id="algorithm1.m11" intent=":literal"><semantics><mrow><mi>R</mi><mo stretchy="false">←</mo><mphantom></mphantom></mrow><annotation encoding="application/x-tex">R\leftarrow</annotation></semantics></math> all unassigned (lat, lng) pairs;
-</div>
-<div id="algorithm1.4.13">
-<span><strong id="algorithm1.4.13.1">9</strong></span>
-<strong id="algorithm1.4.13.2">for</strong> <em id="algorithm1.4.13.3"><math alttext="e\leftarrow e_{\max}" class="ltx_Math" display="inline" id="algorithm1.m12" intent=":literal"><semantics><mrow><mi>e</mi><mo stretchy="false">←</mo><msub><mi>e</mi><mi>max</mi></msub></mrow><annotation encoding="application/x-tex">e\leftarrow e_{\max}</annotation></semantics></math> <strong id="algorithm1.4.13.3.1">to</strong> <math alttext="e_{\min}" class="ltx_Math" display="inline" id="algorithm1.m13" intent=":literal"><semantics><msub><mi>e</mi><mi>min</mi></msub><annotation encoding="application/x-tex">e_{\min}</annotation></semantics></math></em> <strong id="algorithm1.4.13.4">do</strong>
-</div>
-<div id="algorithm1.4.14"> <span> </span>
-              <span><strong id="algorithm1.4.14.1">10</strong></span>
-<math alttext="s\leftarrow 10^{e}" class="ltx_Math" display="inline" id="algorithm1.m14" intent=":literal"><semantics><mrow><mi>s</mi><mo stretchy="false">←</mo><msup><mn>10</mn><mi>e</mi></msup></mrow><annotation encoding="application/x-tex">s\leftarrow 10^{e}</annotation></semantics></math>;
-</div>
-<div id="algorithm1.4.15"> <span> </span>
-              <span><strong id="algorithm1.4.15.1">11</strong></span>
-            Quantize each <math alttext="(lat,lng)\in R" class="ltx_Math" display="inline" id="algorithm1.m15" intent=":literal"><semantics><mrow><mrow><mo stretchy="false">(</mo><mrow><mi>l</mi><mo lspace="0em" rspace="0em">​</mo><mi>a</mi><mo lspace="0em" rspace="0em">​</mo><mi>t</mi></mrow><mo>,</mo><mrow><mi>l</mi><mo lspace="0em" rspace="0em">​</mo><mi>n</mi><mo lspace="0em" rspace="0em">​</mo><mi>g</mi></mrow><mo stretchy="false">)</mo></mrow><mo>∈</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">(lat,lng)\in R</annotation></semantics></math> to tile <math alttext="(\lfloor lat\cdot s\rfloor,\;\lfloor lng\cdot s\rfloor)" class="ltx_Math" display="inline" id="algorithm1.m16" intent=":literal"><semantics><mrow><mo stretchy="false">(</mo><mrow><mo stretchy="false">⌊</mo><mrow><mrow><mi>l</mi><mo lspace="0em" rspace="0em">​</mo><mi>a</mi><mo lspace="0em" rspace="0em">​</mo><mi>t</mi></mrow><mo lspace="0.222em" rspace="0.222em">⋅</mo><mi>s</mi></mrow><mo stretchy="false">⌋</mo></mrow><mo rspace="0.447em">,</mo><mrow><mo stretchy="false">⌊</mo><mrow><mrow><mi>l</mi><mo lspace="0em" rspace="0em">​</mo><mi>n</mi><mo lspace="0em" rspace="0em">​</mo><mi>g</mi></mrow><mo lspace="0.222em" rspace="0.222em">⋅</mo><mi>s</mi></mrow><mo stretchy="false">⌋</mo></mrow><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(\lfloor lat\cdot s\rfloor,\;\lfloor lng\cdot s\rfloor)</annotation></semantics></math>;
-</div>
-<div id="algorithm1.4.16"> <span> </span>
-              <span><strong id="algorithm1.4.16.1">12</strong></span>
-            Compute <math alttext="n_{v}" class="ltx_Math" display="inline" id="algorithm1.m17" intent=":literal"><semantics><msub><mi>n</mi><mi>v</mi></msub><annotation encoding="application/x-tex">n_{v}</annotation></semantics></math> per quantized tile;
-</div>
-<div id="algorithm1.4.17"> <span> </span>
-              <span><strong id="algorithm1.4.17.1">13</strong></span>
-<math alttext="r\leftarrow" class="ltx_Math" display="inline" id="algorithm1.m18" intent=":literal"><semantics><mrow><mi>r</mi><mo stretchy="false">←</mo><mphantom></mphantom></mrow><annotation encoding="application/x-tex">r\leftarrow</annotation></semantics></math> fraction of tiles with <math alttext="n_{v}\geq T" class="ltx_Math" display="inline" id="algorithm1.m19" intent=":literal"><semantics><mrow><msub><mi>n</mi><mi>v</mi></msub><mo>≥</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">n_{v}\geq T</annotation></semantics></math>;
-</div>
-<div id="algorithm1.4.18"> <span> </span>
-              <span><strong id="algorithm1.4.18.1">14</strong></span>
-<strong id="algorithm1.4.18.2">if</strong> <em id="algorithm1.4.18.3"><math alttext="r\geq\rho" class="ltx_Math" display="inline" id="algorithm1.m20" intent=":literal"><semantics><mrow><mi>r</mi><mo>≥</mo><mi>ρ</mi></mrow><annotation encoding="application/x-tex">r\geq\rho</annotation></semantics></math> <strong id="algorithm1.4.18.3.1">or</strong> <math alttext="e=e_{\min}" class="ltx_Math" display="inline" id="algorithm1.m21" intent=":literal"><semantics><mrow><mi>e</mi><mo>=</mo><msub><mi>e</mi><mi>min</mi></msub></mrow><annotation encoding="application/x-tex">e=e_{\min}</annotation></semantics></math></em> <strong id="algorithm1.4.18.4">then</strong>
-</div>
-<div id="algorithm1.4.19"> <span> </span>  <span> </span>
-              <span><strong id="algorithm1.4.19.1">15</strong></span>
-<strong id="algorithm1.4.19.2">foreach</strong> <em id="algorithm1.4.19.3">tile with <math alttext="n_{v}\geq T" class="ltx_Math" display="inline" id="algorithm1.m22" intent=":literal"><semantics><mrow><msub><mi>n</mi><mi>v</mi></msub><mo>≥</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">n_{v}\geq T</annotation></semantics></math> <strong id="algorithm1.4.19.3.1">(</strong>or all remaining tiles if <math alttext="e=e_{\min}" class="ltx_Math" display="inline" id="algorithm1.m23" intent=":literal"><semantics><mrow><mi>e</mi><mo>=</mo><msub><mi>e</mi><mi>min</mi></msub></mrow><annotation encoding="application/x-tex">e=e_{\min}</annotation></semantics></math><strong id="algorithm1.4.19.3.2">)</strong></em> <strong id="algorithm1.4.19.4">do</strong>
-</div>
-<div id="algorithm1.4.20"> <span> </span>  <span> </span>  <span> </span>
-              <span><strong id="algorithm1.4.20.1">16</strong></span>
-            Assign all (lat, lng) in tile with scalar <math alttext="s" class="ltx_Math" display="inline" id="algorithm1.m24" intent=":literal"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> and <math alttext="b=1" class="ltx_Math" display="inline" id="algorithm1.m25" intent=":literal"><semantics><mrow><mi>b</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b=1</annotation></semantics></math>;
-</div>
-<div id="algorithm1.4.21"> <span> </span>  <span> </span>
-              <span><strong id="algorithm1.4.21.1">17</strong></span>
-<math alttext="R\leftarrow R\setminus\text{assigned pairs}" class="ltx_Math" display="inline" id="algorithm1.m26" intent=":literal"><semantics><mrow><mi>R</mi><mo stretchy="false">←</mo><mrow><mi>R</mi><mo>∖</mo><mtext>assigned pairs</mtext></mrow></mrow><annotation encoding="application/x-tex">R\leftarrow R\setminus\text{assigned pairs}</annotation></semantics></math>;
-</div>
-<div id="algorithm1.4.22"> <span> </span>  <span> </span>
-              <span><strong id="algorithm1.4.22.1">18</strong></span>
-<strong id="algorithm1.4.22.2">if</strong> <em id="algorithm1.4.22.3"><math alttext="R=\emptyset" class="ltx_Math" display="inline" id="algorithm1.m27" intent=":literal"><semantics><mrow><mi>R</mi><mo>=</mo><mi mathvariant="normal">∅</mi></mrow><annotation encoding="application/x-tex">R=\emptyset</annotation></semantics></math></em> <strong id="algorithm1.4.22.4">then</strong> <strong id="algorithm1.4.22.5">break</strong>;
-</div>
-<div id="algorithm1.4.23">
-</div>
-</div>
-</figure>
+</section>
 <section id="S2.SS3.SSS0.Px1">
 <h4>Phase 1: Dense locations (refinement).</h4>
 <div id="S2.SS3.SSS0.Px1.p1">
-<p id="S2.SS3.SSS0.Px1.p1.1">For latitude/longitude pairs with <math alttext="\geq T" class="ltx_Math" display="inline" id="S2.SS3.SSS0.Px1.p1.m1" intent=":literal"><semantics><mrow><mphantom></mphantom><mo>≥</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">\geq T</annotation></semantics></math> unique users <em id="S2.SS3.SSS0.Px1.p1.1.1">and</em>
-<math alttext="\geq n_{\text{ip}}^{\min}" class="ltx_Math" display="inline" id="S2.SS3.SSS0.Px1.p1.m2" intent=":literal"><semantics><mrow><mphantom></mphantom><mo>≥</mo><msubsup><mi>n</mi><mtext>ip</mtext><mi>min</mi></msubsup></mrow><annotation encoding="application/x-tex">\geq n_{\text{ip}}^{\min}</annotation></semantics></math> unique IP addresses, the location is <em id="S2.SS3.SSS0.Px1.p1.1.2">refined</em>
+<p id="S2.SS3.SSS0.Px1.p1.1">For latitude/longitude pairs with <img alt="\geq T" class="inline-equation" height="28" id="S2.SS3.SSS0.Px1.p1.m1" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-50.jpg" width="37"/> unique users <em id="S2.SS3.SSS0.Px1.p1.1.1">and</em>
+<img alt="\geq n_{\text{ip}}^{\min}" class="inline-equation" height="30" id="S2.SS3.SSS0.Px1.p1.m2" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-51.jpg" width="59"/> unique IP addresses, the location is <em id="S2.SS3.SSS0.Px1.p1.1.2">refined</em>
 by subdividing using IP hash buckets. The number of buckets is set to
-<math alttext="b=\lceil n_{\text{users}}/T\rceil" class="ltx_Math" display="inline" id="S2.SS3.SSS0.Px1.p1.m3" intent=":literal"><semantics><mrow><mi>b</mi><mo>=</mo><mrow><mo stretchy="false">⌈</mo><mrow><msub><mi>n</mi><mtext>users</mtext></msub><mo>/</mo><mi>T</mi></mrow><mo stretchy="false">⌉</mo></mrow></mrow><annotation encoding="application/x-tex">b=\lceil n_{\text{users}}/T\rceil</annotation></semantics></math>, targeting buckets of
-approximately <math alttext="T" class="ltx_Math" display="inline" id="S2.SS3.SSS0.Px1.p1.m4" intent=":literal"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> users each. These locations retain the original
+<img alt="b=\lceil n_{\text{users}}/T\rceil" class="inline-equation" height="28" id="S2.SS3.SSS0.Px1.p1.m3" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-52.jpg" width="114"/>, targeting buckets of
+approximately <img alt="T" class="inline-equation" height="28" id="S2.SS3.SSS0.Px1.p1.m4" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-18.jpg" width="17"/> users each. These locations retain the original
 (full-precision) latitude/longitude as their tile coordinates, with the IP
 bucket index providing sub-tile granularity. This phase maximizes geographic granularity for dense locations by retaining
-native coordinate precision; the target of approximately <math alttext="T" class="ltx_Math" display="inline" id="S2.SS3.SSS0.Px1.p1.m5" intent=":literal"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> users per bucket
+native coordinate precision; the target of approximately <img alt="T" class="inline-equation" height="28" id="S2.SS3.SSS0.Px1.p1.m5" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-18.jpg" width="17"/> users per bucket
 is best-effort, as hash-based assignment does not guarantee perfectly uniform
 distribution.</p>
 </div>
@@ -348,18 +329,18 @@ distribution.</p>
 <p id="S2.SS3.SSS0.Px2.p1.1">For the remaining locations, a multi-pass coarsening procedure is applied,
 analogous to adaptive mesh refinement (<a href="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/#reference-4">Berger and Oliger, 1984</a>), where
 resolution is reduced until sufficient mass accumulates in each cell. The
-algorithm iterates over decreasing scalar values <math alttext="s=10^{e}" class="ltx_Math" display="inline" id="S2.SS3.SSS0.Px2.p1.m1" intent=":literal"><semantics><mrow><mi>s</mi><mo>=</mo><msup><mn>10</mn><mi>e</mi></msup></mrow><annotation encoding="application/x-tex">s=10^{e}</annotation></semantics></math> for
-<math alttext="e\in\{e_{\max},e_{\max}-1,\ldots,e_{\min}\}" class="ltx_Math" display="inline" id="S2.SS3.SSS0.Px2.p1.m2" intent=":literal"><semantics><mrow><mi>e</mi><mo>∈</mo><mrow><mo stretchy="false">{</mo><mrow><msub><mi>e</mi><mi>max</mi></msub><mo>,</mo><mrow><msub><mi>e</mi><mi>max</mi></msub><mo>−</mo><mn>1</mn></mrow><mo>,</mo><mi mathvariant="normal">…</mi><mo>,</mo><msub><mi>e</mi><mi>min</mi></msub></mrow><mo stretchy="false">}</mo></mrow></mrow><annotation encoding="application/x-tex">e\in\{e_{\max},e_{\max}-1,\ldots,e_{\min}\}</annotation></semantics></math>. At each pass, all remaining coordinates are quantized by <math alttext="s" class="ltx_Math" display="inline" id="S2.SS3.SSS0.Px2.p1.m3" intent=":literal"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> and the number of
+algorithm iterates over decreasing scalar values <img alt="s=10^{e}" class="inline-equation" height="28" id="S2.SS3.SSS0.Px2.p1.m1" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-55.jpg" width="64"/> for
+<img alt="e\in\{e_{\max},e_{\max}-1,\ldots,e_{\min}\}" class="inline-equation" height="28" id="S2.SS3.SSS0.Px2.p1.m2" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-56.jpg" width="230"/>. At each pass, all remaining coordinates are quantized by <img alt="s" class="inline-equation" height="28" id="S2.SS3.SSS0.Px2.p1.m3" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-3.jpg" width="15"/> and the number of
 unique users per quantized tile is computed. When the fraction of qualifying tiles (those with
-<math alttext="n_{v}\geq T" class="ltx_Math" display="inline" id="S2.SS3.SSS0.Px2.p1.m4" intent=":literal"><semantics><mrow><msub><mi>n</mi><mi>v</mi></msub><mo>≥</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">n_{v}\geq T</annotation></semantics></math>) meets the ratio threshold <math alttext="\rho" class="ltx_Math" display="inline" id="S2.SS3.SSS0.Px2.p1.m5" intent=":literal"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>, they are <em id="S2.SS3.SSS0.Px2.p1.1.1">assigned</em> at
+<img alt="n_{v}\geq T" class="inline-equation" height="28" id="S2.SS3.SSS0.Px2.p1.m4" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-29.jpg" width="56"/>) meets the ratio threshold <img alt="\rho" class="inline-equation" height="28" id="S2.SS3.SSS0.Px2.p1.m5" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-26.jpg" width="16"/>, they are <em id="S2.SS3.SSS0.Px2.p1.1.1">assigned</em> at
 this scalar level, and their constituent coordinates are removed from
 subsequent passes. This continues until all coordinates are assigned or the
-minimum scalar <math alttext="e_{\min}" class="ltx_Math" display="inline" id="S2.SS3.SSS0.Px2.p1.m6" intent=":literal"><semantics><msub><mi>e</mi><mi>min</mi></msub><annotation encoding="application/x-tex">e_{\min}</annotation></semantics></math> is reached.</p>
+minimum scalar <img alt="e_{\min}" class="inline-equation" height="28" id="S2.SS3.SSS0.Px2.p1.m6" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-35.jpg" width="39"/> is reached.</p>
 </div>
 <div id="S2.SS3.SSS0.Px2.p2">
 <p id="S2.SS3.SSS0.Px2.p2.1">The result is an adaptive resolution map: urban centers receive fine-grained
-tiles (high <math alttext="s" class="ltx_Math" display="inline" id="S2.SS3.SSS0.Px2.p2.m1" intent=":literal"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>), while rural areas are grouped into coarser tiles (low <math alttext="s" class="ltx_Math" display="inline" id="S2.SS3.SSS0.Px2.p2.m2" intent=":literal"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>).
-No IP bucketing is applied for sparse locations (<math alttext="b=1" class="ltx_Math" display="inline" id="S2.SS3.SSS0.Px2.p2.m3" intent=":literal"><semantics><mrow><mi>b</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b=1</annotation></semantics></math>). The greedy
+tiles (high <img alt="s" class="inline-equation" height="28" id="S2.SS3.SSS0.Px2.p2.m1" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-3.jpg" width="15"/>), while rural areas are grouped into coarser tiles (low <img alt="s" class="inline-equation" height="28" id="S2.SS3.SSS0.Px2.p2.m2" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-3.jpg" width="15"/>).
+No IP bucketing is applied for sparse locations (<img alt="b=1" class="inline-equation" height="28" id="S2.SS3.SSS0.Px2.p2.m3" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-9.jpg" width="46"/>). The greedy
 fine-to-coarse strategy ensures that each assigned tile satisfies the bucket
 size constraint at the finest resolution possible, capturing the same design
 tradeoff as Equation <a href="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/#S2.E2"><span>2</span></a>: maximizing geographic granularity
@@ -370,9 +351,9 @@ subject to bucket-size constraints.</p>
 <h4>Complexity.</h4>
 <div id="S2.SS3.SSS0.Px3.p1">
 <p id="S2.SS3.SSS0.Px3.p1.1">Each pass requires a single group-by aggregation over the remaining data. With
-<math alttext="k" class="ltx_Math" display="inline" id="S2.SS3.SSS0.Px3.p1.m1" intent=":literal"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> passes (<math alttext="k\leq e_{\max}-e_{\min}+1" class="ltx_Math" display="inline" id="S2.SS3.SSS0.Px3.p1.m2" intent=":literal"><semantics><mrow><mi>k</mi><mo>≤</mo><mrow><mrow><msub><mi>e</mi><mi>max</mi></msub><mo>−</mo><msub><mi>e</mi><mi>min</mi></msub></mrow><mo>+</mo><mn>1</mn></mrow></mrow><annotation encoding="application/x-tex">k\leq e_{\max}-e_{\min}+1</annotation></semantics></math>, typically <math alttext="\leq 10" class="ltx_Math" display="inline" id="S2.SS3.SSS0.Px3.p1.m3" intent=":literal"><semantics><mrow><mphantom></mphantom><mo>≤</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">\leq 10</annotation></semantics></math>), the total
-cost is <math alttext="O(kN)" class="ltx_Math" display="inline" id="S2.SS3.SSS0.Px3.p1.m4" intent=":literal"><semantics><mrow><mi>O</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mrow><mi>k</mi><mo lspace="0em" rspace="0em">​</mo><mi>N</mi></mrow><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(kN)</annotation></semantics></math> where <math alttext="N" class="ltx_Math" display="inline" id="S2.SS3.SSS0.Px3.p1.m5" intent=":literal"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> is the number of distinct latitude/longitude pairs.
-Because coordinates from the geo-IP database are pre-aggregated around population centers, <math alttext="N" class="ltx_Math" display="inline" id="S2.SS3.SSS0.Px3.p1.m6" intent=":literal"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> is
+<img alt="k" class="inline-equation" height="28" id="S2.SS3.SSS0.Px3.p1.m1" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-21.jpg" width="16"/> passes (<img alt="k\leq e_{\max}-e_{\min}+1" class="inline-equation" height="28" id="S2.SS3.SSS0.Px3.p1.m2" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-65.jpg" width="150"/>, typically <img alt="\leq 10" class="inline-equation" height="28" id="S2.SS3.SSS0.Px3.p1.m3" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-66.jpg" width="44"/>), the total
+cost is <img alt="O(kN)" class="inline-equation" height="28" id="S2.SS3.SSS0.Px3.p1.m4" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-67.jpg" width="55"/> where <img alt="N" class="inline-equation" height="28" id="S2.SS3.SSS0.Px3.p1.m5" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-13.jpg" width="19"/> is the number of distinct latitude/longitude pairs.
+Because coordinates from the geo-IP database are pre-aggregated around population centers, <img alt="N" class="inline-equation" height="28" id="S2.SS3.SSS0.Px3.p1.m6" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-13.jpg" width="19"/> is
 orders of magnitude smaller than the number of raw IP addresses—substantially
 cheaper than general spatial clustering
 algorithms (<a href="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/#reference-9">Ester et al., 1996</a>; <a href="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/#reference-3">Bentley, 1975</a>).</p>
@@ -381,15 +362,15 @@ algorithms (<a href="https://theopinard.github.io/arxiv-kobo/articles/2607-1224
 <section id="S2.SS3.SSS0.Px4">
 <h4>Parameter selection.</h4>
 <div id="S2.SS3.SSS0.Px4.p1">
-<p id="S2.SS3.SSS0.Px4.p1.1">The algorithm is governed by a small set of parameters: target bucket size <math alttext="T" class="ltx_Math" display="inline" id="S2.SS3.SSS0.Px4.p1.m1" intent=":literal"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>,
-minimum IP count <math alttext="n_{\text{ip}}^{\min}" class="ltx_Math" display="inline" id="S2.SS3.SSS0.Px4.p1.m2" intent=":literal"><semantics><msubsup><mi>n</mi><mtext>ip</mtext><mi>min</mi></msubsup><annotation encoding="application/x-tex">n_{\text{ip}}^{\min}</annotation></semantics></math>, scalar range <math alttext="[e_{\min},e_{\max}]" class="ltx_Math" display="inline" id="S2.SS3.SSS0.Px4.p1.m3" intent=":literal"><semantics><mrow><mo stretchy="false">[</mo><msub><mi>e</mi><mi>min</mi></msub><mo>,</mo><msub><mi>e</mi><mi>max</mi></msub><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[e_{\min},e_{\max}]</annotation></semantics></math>,
-and ratio threshold <math alttext="\rho" class="ltx_Math" display="inline" id="S2.SS3.SSS0.Px4.p1.m4" intent=":literal"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>. Exact production settings are omitted because they
+<p id="S2.SS3.SSS0.Px4.p1.1">The algorithm is governed by a small set of parameters: target bucket size <img alt="T" class="inline-equation" height="28" id="S2.SS3.SSS0.Px4.p1.m1" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-18.jpg" width="17"/>,
+minimum IP count <img alt="n_{\text{ip}}^{\min}" class="inline-equation" height="30" id="S2.SS3.SSS0.Px4.p1.m2" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-24.jpg" width="39"/>, scalar range <img alt="[e_{\min},e_{\max}]" class="inline-equation" height="28" id="S2.SS3.SSS0.Px4.p1.m3" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-25.jpg" width="94"/>,
+and ratio threshold <img alt="\rho" class="inline-equation" height="28" id="S2.SS3.SSS0.Px4.p1.m4" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-26.jpg" width="16"/>. Exact production settings are omitted because they
 were tuned on proprietary traffic distributions and are tightly coupled to
 Airbnb-specific site visit volume. Illustrative values such as
-<math alttext="T\approx 1{,}000" class="ltx_Math" display="inline" id="S2.SS3.SSS0.Px4.p1.m5" intent=":literal"><semantics><mrow><mi>T</mi><mo>≈</mo><mn>1,000</mn></mrow><annotation encoding="application/x-tex">T\approx 1{,}000</annotation></semantics></math> and <math alttext="n_{\text{ip}}^{\min}=100" class="ltx_Math" display="inline" id="S2.SS3.SSS0.Px4.p1.m6" intent=":literal"><semantics><mrow><msubsup><mi>n</mi><mtext>ip</mtext><mi>min</mi></msubsup><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">n_{\text{ip}}^{\min}=100</annotation></semantics></math> are provided only to
+<img alt="T\approx 1{,}000" class="inline-equation" height="28" id="S2.SS3.SSS0.Px4.p1.m5" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-20.jpg" width="78"/> and <img alt="n_{\text{ip}}^{\min}=100" class="inline-equation" height="30" id="S2.SS3.SSS0.Px4.p1.m6" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-75.jpg" width="87"/> are provided only to
 convey the operating regime, not as universal or production defaults. A grid of
 candidate values was evaluated using offline destination prediction accuracy
-(Recall@<math alttext="k" class="ltx_Math" display="inline" id="S2.SS3.SSS0.Px4.p1.m7" intent=":literal"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>), selecting the combination that maximized predictive signal while
+(Recall@<img alt="k" class="inline-equation" height="28" id="S2.SS3.SSS0.Px4.p1.m7" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-21.jpg" width="16"/>), selecting the combination that maximized predictive signal while
 maintaining the bucket size target. This empirical tuning is part of the greedy
 design: rather than solving the partitioning problem exactly, the heuristic is
 parameterized and values are selected that perform best in practice.</p>
@@ -465,11 +446,11 @@ to a recent IP and follows the same flow.</p>
 <div id="S2.SS5.p2">
 <p id="S2.SS5.p2.1">For unseen IPs, the on-the-fly algorithm computes a proximity key in real time
 without requiring a full re-clustering: (1) the IP is geolocated to
-(lat, lng); (2) the proximity scalar <math alttext="s" class="ltx_Math" display="inline" id="S2.SS5.p2.m1" intent=":literal"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> for that coordinate is fetched
-from the KV store; (3) if no scalar exists, a default of <math alttext="s{=}1" class="ltx_Math" display="inline" id="S2.SS5.p2.m2" intent=":literal"><semantics><mrow><mi>s</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s{=}1</annotation></semantics></math> is
-used; (4) the quantized geo tile is computed; (5) the bucket count <math alttext="b" class="ltx_Math" display="inline" id="S2.SS5.p2.m3" intent=":literal"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> for that
+(lat, lng); (2) the proximity scalar <img alt="s" class="inline-equation" height="28" id="S2.SS5.p2.m1" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-3.jpg" width="15"/> for that coordinate is fetched
+from the KV store; (3) if no scalar exists, a default of <img alt="s{=}1" class="inline-equation" height="28" id="S2.SS5.p2.m2" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-78.jpg" width="45"/> is
+used; (4) the quantized geo tile is computed; (5) the bucket count <img alt="b" class="inline-equation" height="28" id="S2.SS5.p2.m3" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-4.jpg" width="16"/> for that
 tile is fetched from the KV store; and (6) the key is computed as:</p>
-<p><math alttext="\text{base64}\bigl(\lfloor\text{lat}{\cdot}s\rfloor,\;\lfloor\text{lng}{\cdot}s\rfloor,\;h(\text{ip})\bmod b\bigr)." class="ltx_Math" display="block" id="S2.Ex1.m1" intent=":literal"><semantics><mrow><mrow><mtext>base64</mtext><mo lspace="0em" rspace="0em">​</mo><mrow><mo maxsize="1.200em" minsize="1.200em">(</mo><mrow><mo stretchy="false">⌊</mo><mrow><mtext>lat</mtext><mo lspace="0.222em" rspace="0.222em">⋅</mo><mi>s</mi></mrow><mo stretchy="false">⌋</mo></mrow><mo>,</mo><mrow><mo stretchy="false">⌊</mo><mrow><mtext>lng</mtext><mo lspace="0.222em" rspace="0.222em">⋅</mo><mi>s</mi></mrow><mo stretchy="false">⌋</mo></mrow><mo>,</mo><mrow><mrow><mi>h</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mtext>ip</mtext><mo stretchy="false">)</mo></mrow></mrow><mo>mod</mo><mi>b</mi></mrow><mo maxsize="1.200em" minsize="1.200em">)</mo></mrow></mrow><mo lspace="0em">.</mo></mrow><annotation encoding="application/x-tex">\text{base64}\bigl(\lfloor\text{lat}{\cdot}s\rfloor,\;\lfloor\text{lng}{\cdot}s\rfloor,\;h(\text{ip})\bmod b\bigr).</annotation></semantics></math></p>
+<div id="S2.Ex1"><p><img alt="\text{base64}\bigl(\lfloor\text{lat}{\cdot}s\rfloor,\;\lfloor\text{lng}{\cdot}s\rfloor,\;h(\text{ip})\bmod b\bigr)." class="display-equation" height="26" id="S2.Ex1.m1" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-80.jpg" width="295"/></p></div>
 <p id="S2.SS5.p2.2">This mirrors the offline key construction (Equation <a href="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/#S2.E1"><span>1</span></a>) exactly,
 ensuring new IPs always receive a valid, consistent proximity key. If the bucket count lookup misses, the API returns no proximity key and the
 model proceeds via the soft dependency mechanism; this occurs in fewer than
@@ -614,9 +595,9 @@ experiments across production surfaces.</p>
 <section id="S4.SS1">
 <h3><span>4.1. </span>Offline Evaluation</h3>
 <div id="S4.SS1.p1">
-<p id="S4.SS1.p1.1">To assess the predictive signal of proximity features in isolation, the top-<math alttext="k" class="ltx_Math" display="inline" id="S4.SS1.p1.m1" intent=":literal"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+<p id="S4.SS1.p1.1">To assess the predictive signal of proximity features in isolation, the top-<img alt="k" class="inline-equation" height="28" id="S4.SS1.p1.m1" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-21.jpg" width="16"/>
 destinations are extracted from proximity feature histograms (booked and viewed
-geos at various time windows) and Recall@<math alttext="k" class="ltx_Math" display="inline" id="S4.SS1.p1.m2" intent=":literal"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> is measured against actual bookings
+geos at various time windows) and Recall@<img alt="k" class="inline-equation" height="28" id="S4.SS1.p1.m2" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-21.jpg" width="16"/> is measured against actual bookings
 in a subsequent 90-day period.</p>
 </div>
 <section id="S4.SS1.SSS0.Px1">
@@ -629,7 +610,7 @@ the subsequent 90 days.
 Results are reported for <em id="S4.SS1.SSS0.Px1.p1.1.1">low-activity</em> users—those with limited booking
 history—the primary target population for proximity features.</p>
 </div>
-<figure id="S4.T1"><img alt="Table 1. Recall@ k k (%) for destination prediction using proximity features on low-activity users across different aggregation windows. No comparative baseline is included; the evaluation isolates proximity feature signal in the cold-start" height="289" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/table-1.jpg" width="716"/><figcaption><span>Table 1. </span>Recall@<math alttext="k" class="ltx_Math" display="inline" id="S4.T1.m2" intent=":literal"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> (%) for destination prediction using proximity features
+<figure id="S4.T1"><img alt="Table 1. Recall@ k k (%) for destination prediction using proximity features on low-activity users across different aggregation windows. No comparative baseline is included; the evaluation isolates proximity feature signal in the cold-start" height="289" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/table-1.jpg" width="716"/><figcaption><span>Table 1. </span>Recall@<img alt="k" class="inline-equation" height="28" id="S4.T1.m2" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-21.jpg" width="16"/> (%) for destination prediction using proximity features
 on low-activity users across different aggregation windows. No comparative
 baseline is included; the evaluation isolates proximity feature signal in
 the cold-start setting.</figcaption></figure>
@@ -692,7 +673,7 @@ The three largest cohorts (Never-Booked, Active, Dormant) show consistent positi
 directional lifts (+0.15–0.33%) in global bookings, though individually below the 95%
 significance threshold due to limited subgroup power. Even Active users benefit directionally, as infrequent booking behavior keeps
 individual history sparse. The New-Guest cohort
-(<math alttext="&lt;" class="ltx_Math" display="inline" id="S4.SS3.SSS0.Px1.p1.m1" intent=":literal"><semantics><mo>&lt;</mo><annotation encoding="application/x-tex">&lt;</annotation></semantics></math>1% of experiment traffic, <math alttext="-0.04\%" class="ltx_Math" display="inline" id="S4.SS3.SSS0.Px1.p1.m2" intent=":literal"><semantics><mrow><mo>−</mo><mrow><mn>0.04</mn><mo>%</mo></mrow></mrow><annotation encoding="application/x-tex">-0.04\%</annotation></semantics></math>, <math alttext="p=0.78" class="ltx_Math" display="inline" id="S4.SS3.SSS0.Px1.p1.m3" intent=":literal"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.78</mn></mrow><annotation encoding="application/x-tex">p=0.78</annotation></semantics></math>) is the smallest and shows a near-zero,
+(<img alt="&lt;" class="inline-equation" height="28" id="S4.SS3.SSS0.Px1.p1.m1" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-84.jpg" width="27"/>1% of experiment traffic, <img alt="-0.04\%" class="inline-equation" height="28" id="S4.SS3.SSS0.Px1.p1.m2" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-85.jpg" width="63"/>, <img alt="p=0.78" class="inline-equation" height="28" id="S4.SS3.SSS0.Px1.p1.m3" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-86.jpg" width="68"/>) is the smallest and shows a near-zero,
 non-significant result, consistent with insufficient power rather than a true
 negative effect. Separately, the +0.33% first-time bookings lift (Table <a href="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/#S4.T2"><span>2</span></a>)
 is an experiment-level outcome metric capturing first-ever bookings among
@@ -707,8 +688,8 @@ These results are consistent with the design hypothesis that proximity features 
 </div>
 <figure id="S4.F3"><img alt="Figure 3. Booking lift by user cohort in the AutoSuggest experiment, with traffic share and p-value. The directionally largest gains are among Never-Booked and Dormant users. The New-Guest cohort ( &lt; &lt; 1% of traffic, p = 0.78 p=0.78 ) shows" height="435" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/figure-3.jpg" width="1001"/><img alt="Figure 3. Booking lift by user cohort in the AutoSuggest experiment, with traffic share and p-value. The directionally largest gains are among Never-Booked and Dormant users. The New-Guest cohort ( &lt; &lt; 1% of traffic, p = 0.78 p=0.78 ) shows" height="258" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/table-3.jpg" width="581"/><figcaption><span>Figure 3. </span>Booking lift by user cohort in the AutoSuggest experiment, with
 traffic share and p-value. The directionally largest gains are among Never-Booked and
-Dormant users. The New-Guest cohort (<math alttext="&lt;" class="ltx_Math" display="inline" id="S4.F3.m4" intent=":literal"><semantics><mo>&lt;</mo><annotation encoding="application/x-tex">&lt;</annotation></semantics></math>1% of traffic,
-<math alttext="p=0.78" class="ltx_Math" display="inline" id="S4.F3.m5" intent=":literal"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.78</mn></mrow><annotation encoding="application/x-tex">p=0.78</annotation></semantics></math>) shows a near-zero non-significant result.<span id="acmlabel3">Bar chart showing booking lift by user cohort (Never-Booked, Dormant, Active, New-Guest) with a companion table showing traffic share and p-value for each cohort.</span></figcaption></figure>
+Dormant users. The New-Guest cohort (<img alt="&lt;" class="inline-equation" height="28" id="S4.F3.m4" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-84.jpg" width="27"/>1% of traffic,
+<img alt="p=0.78" class="inline-equation" height="28" id="S4.F3.m5" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-86.jpg" width="68"/>) shows a near-zero non-significant result.<span id="acmlabel3">Bar chart showing booking lift by user cohort (Never-Booked, Dormant, Active, New-Guest) with a companion table showing traffic share and p-value for each cohort.</span></figcaption></figure>
 </section>
 <section id="S4.SS3.SSS0.Px2">
 <h4>Impression distribution shift.</h4>
@@ -738,14 +719,14 @@ resolutions. While computationally efficient, fixed-resolution schemes cannot
 adapt to the extreme variation in user density across geographies: a single
 cell may contain millions of users in a city center and only a handful in a
 rural area. KD-trees (<a href="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/#reference-3">Bentley, 1975</a>) offer adaptive
-partitioning but require <math alttext="O(n\log n)" class="ltx_Math" display="inline" id="S5.SS0.SSS0.Px1.p1.m1" intent=":literal"><semantics><mrow><mi>O</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mrow><mi>n</mi><mo lspace="0.167em" rspace="0em">​</mo><mrow><mi>log</mi><mo lspace="0.167em">⁡</mo><mi>n</mi></mrow></mrow><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n\log n)</annotation></semantics></math> construction and are designed for point
+partitioning but require <img alt="O(n\log n)" class="inline-equation" height="28" id="S5.SS0.SSS0.Px1.p1.m1" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-89.jpg" width="82"/> construction and are designed for point
 queries rather than group-level feature aggregation.
 Quadtrees (<a href="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/#reference-10">Finkel and Bentley, 1974</a>) recursively subdivide space into cells of
 varying size, and the Phase 2 coarsening is similar in spirit—but operates on
 a discrete set of power-of-ten scalars rather than recursive bisection. The
 approach also draws on the principle of adaptive mesh
 refinement (<a href="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/#reference-4">Berger and Oliger, 1984</a>)—adjusting resolution to local
-density—while operating on a discrete geographic grid with <math alttext="O(kN)" class="ltx_Math" display="inline" id="S5.SS0.SSS0.Px1.p1.m2" intent=":literal"><semantics><mrow><mi>O</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mrow><mi>k</mi><mo lspace="0em" rspace="0em">​</mo><mi>N</mi></mrow><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(kN)</annotation></semantics></math> cost.</p>
+density—while operating on a discrete geographic grid with <img alt="O(kN)" class="inline-equation" height="28" id="S5.SS0.SSS0.Px1.p1.m2" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-67.jpg" width="55"/> cost.</p>
 </div>
 </section>
 <section id="S5.SS0.SSS0.Px2">
@@ -771,9 +752,9 @@ unavailable.</p>
 privacy (<a href="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/#reference-8">Dwork et al., 2006</a>) enable model training without exposing
 individual data. Proximity Features take a different approach: rather than modifying the training
 procedure, features are constructed over aggregated groups so that individual
-behavior is masked by design. As discussed in Section <a href="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/#S2.SS3"><span>2.3</span></a>, the target bucket size <math alttext="T" class="ltx_Math" display="inline" id="S5.SS0.SSS0.Px3.p1.m1" intent=":literal"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
-is motivated by <math alttext="k" class="ltx_Math" display="inline" id="S5.SS0.SSS0.Px3.p1.m2" intent=":literal"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-anonymity (<a href="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/#reference-21">Sweeney, 2002</a>): each proximity
-bucket is intended to aggregate <math alttext="\sim" class="ltx_Math" display="inline" id="S5.SS0.SSS0.Px3.p1.m3" intent=":literal"><semantics><mo>∼</mo><annotation encoding="application/x-tex">\sim</annotation></semantics></math>1,000 users, making it difficult to isolate
+behavior is masked by design. As discussed in Section <a href="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/#S2.SS3"><span>2.3</span></a>, the target bucket size <img alt="T" class="inline-equation" height="28" id="S5.SS0.SSS0.Px3.p1.m1" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-18.jpg" width="17"/>
+is motivated by <img alt="k" class="inline-equation" height="28" id="S5.SS0.SSS0.Px3.p1.m2" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-21.jpg" width="16"/>-anonymity (<a href="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/#reference-21">Sweeney, 2002</a>): each proximity
+bucket is intended to aggregate <img alt="\sim" class="inline-equation" height="27" id="S5.SS0.SSS0.Px3.p1.m3" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-1.jpg" width="21"/>1,000 users, making it difficult to isolate
 any individual’s contribution to the feature vector.</p>
 </div>
 </section>
@@ -1156,7 +1137,7 @@ Latanya Sweeney.
 2002.
 
 </span>
-<span><math alttext="k" class="ltx_Math" display="inline" id="bib.bib22.m1" intent=":literal"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-Anonymity: A Model for Protecting Privacy.
+<span><img alt="k" class="inline-equation" height="28" id="bib.bib22.m1" src="https://theopinard.github.io/arxiv-kobo/articles/2607-12246v1/equation-21.jpg" width="16"/>-Anonymity: A Model for Protecting Privacy.
 
 </span>
 <span><em id="bib.bib22.1">International Journal of Uncertainty,

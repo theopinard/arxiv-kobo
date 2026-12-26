@@ -38,7 +38,8 @@ blockquote {
   padding-left: 1rem;
   border-left: 3px solid #999;
 }
-math[display="block"] { margin: 1rem auto; overflow-x: auto; }
+img.inline-equation { display: inline; margin: 0; vertical-align: middle; }
+img.display-equation { margin: 0.5rem 0; }
 """.strip()
 
 INDEX_STYLE = """
@@ -108,6 +109,7 @@ def render_article_page(
     content_html: str,
     source_links: Sequence[tuple[str, str]],
     library_url: str,
+    preview_image_url: str = "",
 ) -> str:
     shell = _new_shell(metadata["title"], ARTICLE_STYLE)
     _append_meta(shell, "arxiv-kobo-slug", slug)
@@ -116,6 +118,11 @@ def render_article_page(
     _append_meta(shell, "arxiv-kobo-author", metadata.get("author", ""))
     _append_meta(shell, "arxiv-kobo-publication", metadata.get("publication", ""))
     _append_meta(shell, "arxiv-kobo-published", metadata.get("date", ""))
+    if preview_image_url:
+        assert shell.head is not None
+        shell.head.append(shell.new_tag(
+            "meta", attrs={"property": "og:image", "content": preview_image_url}
+        ))
 
     assert shell.body is not None
     navigation = shell.new_tag("p")

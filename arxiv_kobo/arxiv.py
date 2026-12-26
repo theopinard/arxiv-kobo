@@ -13,9 +13,10 @@ from urllib.parse import urljoin, urlparse
 
 import pymupdf
 import requests
-from bs4 import BeautifulSoup, Tag
+from bs4 import BeautifulSoup, NavigableString, Tag
 from PIL import Image, ImageOps
 
+from .equations import render_equations
 from .rendering import render_article_page
 
 
@@ -1016,25 +1017,63 @@ def data_tables_to_render(article: Tag) -> list[Tag]:
 
 
 def normalize_equation_tables(article: Tag) -> None:
-    for table in list(article.find_all("table")):
-        if table.find_parent("figure"):
+    for table in article.select("table.ltx_eqn_table, table.ltx_equation, table.ltx_equationgroup"):
+        block = Tag(name="div")
+        if table.get("id"):
+            block["id"] = table["id"]
+        for row in table.select("tr"):
+            formulas = row.find_all("math")
+            if not formulas:
+                continue
+            paragraph = Tag(name="p")
+            if row.get("id"):
+                paragraph["id"] = row["id"]
+            for formula in formulas:
+                formula["display"] = "block"
+                paragraph.append(formula.extract())
+            for label in row.select(".ltx_eqn_eqno"):
+                paragraph.append(label.extract().get_text(" ", strip=True))
+            block.append(paragraph)
+        if block.contents:
+            table.replace_with(block)
+
+
+def normalize_algorithms(article: Tag) -> None:
+    for algorithm in article.select("figure.ltx_algorithm"):
+        algorithm.name = "section"
+        caption = algorithm.find("figcaption", recursive=False)
+        if caption:
+            caption.name = "h4"
+    for line in article.select(".ltx_algorithm .ltx_listingline"):
+        depth = 0
+        for child in list(line.children):
+            if isinstance(child, NavigableString) and not child.strip():
+                child.extract()
+            elif isinstance(child, Tag) and "ltx_rule" in child.get("class", []):
+                child.decompose()
+                depth += 1
+            else:
+                break
+        label = line.select_one(".ltx_tag_listingline")
+        if label:
+            label.insert_after("\u00a0")
+        if depth:
+            line.insert(0, "\u00a0" * (3 * depth))
+        line.name = "p"
+
+
+def preview_image(article: Tag) -> str:
+    for image in article.find_all("img", src=True):
+        if not re.search(r"/(?:figure|image)-\d+\.jpg$", image["src"]):
             continue
-        math = table.find("math")
-        if math is None:
+        figure = image.find_parent("figure")
+        caption = figure.find("figcaption") if figure else None
+        if image.find_parent("table"):
             continue
-        number = next(
-            (
-                text
-                for cell in table.find_all(["th", "td"])
-                if (text := visible_cell_text(cell)).startswith("(")
-            ),
-            "",
-        )
-        paragraph = BeautifulSoup("", "html.parser").new_tag("p")
-        paragraph.append(math.extract())
-        if number:
-            paragraph.append(f" {number}")
-        table.replace_with(paragraph)
+        if caption and TABLE_NUMBER_PATTERN.match(caption.get_text(" ", strip=True)):
+            continue
+        return str(image["src"])
+    return ""
 
 
 def normalize_visual_figures(article: Tag) -> None:
@@ -1223,6 +1262,7 @@ def render_page(
         content_html=article.decode_contents(formatter="minimal"),
         source_links=(("arXiv HTML", source.html_url), ("PDF", source.pdf_url)),
         library_url=library_url,
+        preview_image_url=preview_image(article),
     )
 
 
@@ -1267,12 +1307,14 @@ def republish(
             render_data_tables(article, document, asset_directory)
         localize_raster_images(article, source.html_url, asset_directory)
         normalize_equation_tables(article)
+        normalize_algorithms(article)
         normalize_visual_figures(article)
         normalize_bibliography(article)
         unwrap_citations(article)
         sanitize_article(article, source.html_url, asset_base_url)
         if article.find(["svg", "object"]):
             raise ValueError("An embedded figure remained after conversion")
+        render_equations(article, asset_directory, asset_base_url)
         canonical_url = f"https://arxiv.org/abs/{source.resolved_id}"
         html = render_page(metadata, article, source, canonical_url, slug, library_url)
 

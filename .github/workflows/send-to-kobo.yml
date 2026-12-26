@@ -64,6 +64,10 @@ jobs:
             git -C "$SITE_DIR" switch --orphan arxiv-kobo-library
           fi
 
+      - name: Install Chromium for equation screenshots
+        if: inputs.url != ''
+        run: uv run --locked playwright install --with-deps --only-shell chromium
+
       - name: Build the paper
         id: build
         if: inputs.url != ''

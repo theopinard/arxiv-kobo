@@ -2,7 +2,7 @@
 
 Turn an arXiv paper into a reader-friendly web page and save it to Instapaper in one command. On your Kobo, the paper appears under **More → My Articles** after syncing over Wi-Fi.
 
-The converter comes from [vrac](https://github.com/theopinard/vrac). It reads arXiv's semantic HTML in document order, uses the matching PDF to crop complex figures and formatted tables, and hosts all images as non-progressive RGB JPEGs. This preserves the image format that worked on Kobo in the original project.
+The converter comes from [vrac](https://github.com/theopinard/vrac). It reads arXiv's semantic HTML in document order, uses the matching PDF to crop complex figures and formatted tables, and hosts all images as non-progressive RGB JPEGs. This preserves the image format that worked on Kobo in the original project. Chromium captures MathML as JPEGs with formula text alternatives, and algorithm indentation is preserved in the article text. The first illustration is advertised as the preview image through Open Graph metadata.
 
 ## Use GitHub Pages
 
@@ -28,7 +28,7 @@ The command starts a GitHub Actions run. Check the [workflow history](https://gi
 
 ## Run locally with your own host
 
-1. Install Python 3.11 or later and [uv](https://docs.astral.sh/uv/). Run `uv sync --locked` from this repository on Linux or macOS.
+1. Install Python 3.11 or later and [uv](https://docs.astral.sh/uv/). Run `uv sync --locked` and `uv run --locked playwright install --only-shell chromium` from this repository on Linux or macOS.
 2. [Link your Kobo to Instapaper](https://help.kobo.com/hc/en-us/articles/33359968957463-Use-Instapaper-with-your-Kobo-eReader) under **More → My Articles**.
 3. Set up a public HTTPS static directory that serves `index.html` at directory URLs. The CLI needs write access to this directory.
 4. Copy `.env.example` to `.env` and restrict access to your copy.

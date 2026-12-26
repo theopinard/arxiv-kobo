@@ -12,10 +12,12 @@ from arxiv_kobo.arxiv import (
     base_identifier,
     localize_raster_images,
     data_tables_to_render,
+    normalize_algorithms,
     normalize_bibliography,
     normalize_equation_tables,
     normalize_visual_figures,
     parse_arxiv_url,
+    preview_image,
     resolved_identifier,
     sanitize_article,
     unwrap_citations,
@@ -197,7 +199,7 @@ class ArxivMarkupTests(unittest.TestCase):
     def test_equation_layout_table_becomes_plain_math_block(self) -> None:
         soup = BeautifulSoup(
             """
-            <article><table><tr><td>(1)</td><td><math alttext="x=1">
+            <article><table class="ltx_eqn_table" id="eq1"><tr><td class="ltx_eqn_eqno">(1)</td><td><math alttext="x=1">
             <semantics><mi>x</mi><annotation>x=1</annotation></semantics>
             </math></td></tr></table></article>
             """,
@@ -209,6 +211,32 @@ class ArxivMarkupTests(unittest.TestCase):
         self.assertIsNone(article.table)
         self.assertIsNotNone(article.math)
         self.assertIn("(1)", article.get_text(" ", strip=True))
+
+    def test_algorithm_indentation_survives_sanitizing(self):
+        soup = BeautifulSoup("""
+            <article><figure class="ltx_algorithm"><figcaption>Algorithm 1</figcaption>
+              <div class="ltx_listingline">for each item</div>
+              <div class="ltx_listingline"> <span class="ltx_rule">&nbsp;</span> 
+              <span class="ltx_tag_listingline">2</span> process item</div>
+            </figure></article>
+        """, "html.parser")
+        normalize_algorithms(soup.article)
+        sanitize_article(soup.article, "https://arxiv.org/html/123v1", "https://example.test/")
+        lines = soup.select("section > p")
+        self.assertEqual(lines[0].text, "for each item")
+        self.assertTrue(lines[1].text.startswith("\u00a0" * 3 + "2\u00a0"))
+        self.assertEqual(soup.section.h4.text, "Algorithm 1")
+
+    def test_preview_uses_first_illustration(self):
+        soup = BeautifulSoup("""
+            <article>
+              <img src="https://example.test/equation-1.jpg">
+              <figure><img src="https://example.test/image-1.jpg"><figcaption>Table 1</figcaption></figure>
+              <figure><img src="https://example.test/figure-1.jpg"><figcaption>Figure 1</figcaption></figure>
+              <figure><img src="https://example.test/image-2.jpg"></figure>
+            </article>
+        """, "html.parser")
+        self.assertEqual(preview_image(soup.article), "https://example.test/figure-1.jpg")
 
     def test_generated_images_get_absolute_urls_and_keep_dimensions(self) -> None:
         soup = BeautifulSoup(

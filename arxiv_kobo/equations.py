@@ -38,6 +38,20 @@ def inline_math_parts(element: Tag) -> list[str | Tag]:
     raise ValueError(f"Unsupported inline MathML element: {element.name}")
 
 
+def formula_text(math: Tag) -> str:
+    annotation = math.find("annotation")
+    return math.get("alttext") or (annotation.get_text() if annotation else math.get_text())
+
+
+def equation_image_alt(math: Tag) -> str:
+    try:
+        return "".join(str(part) for part in inline_math_parts(math)) if not math.find(
+            ["msub", "msup", "msubsup"]
+        ) else formula_text(math)
+    except ValueError:
+        return formula_text(math)
+
+
 def render_equations(article: Tag, assets: Path, asset_base_url: str) -> None:
     equations = []
     for math in article.find_all("math"):
@@ -50,9 +64,7 @@ def render_equations(article: Tag, assets: Path, asset_base_url: str) -> None:
         try:
             inline.extend(inline_math_parts(math))
         except ValueError:
-            annotation = math.find("annotation")
-            formula = math.get("alttext") or (annotation.get_text() if annotation else math.get_text())
-            inline.append(formula)
+            inline.append(formula_text(math))
         math.replace_with(inline)
     if not equations:
         return
@@ -77,7 +89,7 @@ def render_equations(article: Tag, assets: Path, asset_base_url: str) -> None:
             page.set_content(html)
             formulas = page.locator(".formula")
             for index, math in enumerate(equations):
-                alt = math.get("alttext") or math.get_text(" ", strip=True)
+                alt = equation_image_alt(math)
                 anchor = math.attrs.pop("id", None)
                 key = str(math)
                 attributes = rendered.get(key)

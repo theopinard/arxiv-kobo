@@ -1031,8 +1031,14 @@ def normalize_equation_tables(article: Tag) -> None:
             for formula in formulas:
                 formula["display"] = "block"
                 paragraph.append(formula.extract())
-            for label in row.select(".ltx_eqn_eqno"):
-                paragraph.append(label.extract().get_text(" ", strip=True))
+            label = " ".join(cell.get_text(" ", strip=True) for cell in row.select(".ltx_eqn_eqno"))
+            if label:
+                # Keep the number in the screenshot, even if a reader puts
+                # the image on its own line.
+                formulas[-1].append(Tag(name="mspace", attrs={"width": "1em"}))
+                number = Tag(name="mtext")
+                number.string = label
+                formulas[-1].append(number)
             block.append(paragraph)
         if block.contents:
             table.replace_with(block)

@@ -227,7 +227,8 @@ class ArxivMarkupTests(unittest.TestCase):
         normalize_equation_tables(article)
         self.assertIsNone(article.table)
         self.assertIsNotNone(article.math)
-        self.assertIn("(1)", article.get_text(" ", strip=True))
+        self.assertEqual(article.math.mtext.text, "(1)")
+        self.assertEqual(article.p.get_text(" ", strip=True).count("(1)"), 1)
 
     def test_algorithm_indentation_survives_sanitizing(self):
         soup = BeautifulSoup("""
